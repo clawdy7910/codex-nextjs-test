@@ -6,6 +6,58 @@ import ThemeToggle from './components/ThemeToggle'
 
 export default function Home() {
   const [count, setCount] = useState(0)
+  const quotes = [
+    {
+      text: 'Technologie ist nur dann magisch, wenn sie Menschen befähigt.',
+      author: 'Unbekannt',
+    },
+    {
+      text: 'Innovation beginnt dort, wo Neugier wichtiger ist als Gewissheit.',
+      author: 'Unbekannt',
+    },
+    {
+      text: 'KI ist kein Ersatz für Ideen — sie ist ein Verstärker für sie.',
+      author: 'Unbekannt',
+    },
+    {
+      text: 'Die Zukunft wird nicht vorhergesagt, sie wird gebaut.',
+      author: 'Unbekannt',
+    },
+    {
+      text: 'Gute Technologie verschwindet, weil sie selbstverständlich wird.',
+      author: 'Unbekannt',
+    },
+    {
+      text: 'Fortschritt entsteht, wenn wir das Unmögliche testen.',
+      author: 'Unbekannt',
+    },
+    {
+      text: 'Kreativität ist der Quellcode jeder Innovation.',
+      author: 'Unbekannt',
+    },
+    {
+      text: 'Maschinen lernen Muster; Menschen geben ihnen Bedeutung.',
+      author: 'Unbekannt',
+    },
+    {
+      text: 'Innovation ist die Kunst, das Nützliche überraschend zu machen.',
+      author: 'Unbekannt',
+    },
+  ]
+  const [quoteIndex, setQuoteIndex] = useState(() =>
+    Math.floor(Math.random() * quotes.length)
+  )
+
+  const showNewQuote = () => {
+    setQuoteIndex((prev) => {
+      if (quotes.length <= 1) return prev
+      let next = prev
+      while (next === prev) {
+        next = Math.floor(Math.random() * quotes.length)
+      }
+      return next
+    })
+  }
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-50 via-sky-100 to-slate-200 dark:from-slate-900 dark:via-purple-900 dark:to-slate-900 flex items-center justify-center px-4">
@@ -65,6 +117,29 @@ export default function Home() {
             className="inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-white/80 backdrop-blur-sm border border-slate-900/10 text-slate-900 font-semibold transition hover:bg-white dark:bg-white/10 dark:border-white/20 dark:text-white"
           >
             Klick-Zähler: <span className="tabular-nums">{count}</span>
+          </button>
+        </div>
+
+        {/* Zufalls-Zitat Generator */}
+        <div className="mb-12 animate-slide-up delay-350">
+          <div
+            key={quoteIndex}
+            className="relative mx-auto max-w-2xl rounded-3xl border border-slate-900/10 bg-white/80 px-8 py-7 text-left shadow-xl backdrop-blur-sm animate-fade-in dark:border-white/10 dark:bg-white/5"
+          >
+            <div className="absolute inset-x-6 -top-2 h-1 rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-purple-500 opacity-80"></div>
+            <p className="text-lg md:text-xl text-slate-800 leading-relaxed dark:text-white/90">
+              “{quotes[quoteIndex].text}”
+            </p>
+            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-white/50">
+              {quotes[quoteIndex].author}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={showNewQuote}
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-slate-900/10 bg-white/70 px-5 py-2 text-sm font-semibold text-slate-800 transition hover:bg-white dark:border-white/20 dark:bg-white/10 dark:text-white"
+          >
+            Neues Zitat
           </button>
         </div>
 
