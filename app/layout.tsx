@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import ThemeProvider from './components/ThemeProvider'
 
 export const metadata: Metadata = {
   title: 'Built by Clawdy',
@@ -12,8 +13,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="de">
-      <body>{children}</body>
+    <html lang="de" suppressHydrationWarning>
+      <body>
+        <ThemeProvider />
+        {children}
+      </body>
     </html>
   )
 }
